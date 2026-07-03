@@ -6,11 +6,13 @@ import {
   MenuItem,
   ThemeProvider,
 } from "@mui/material";
+import Appbar from "component/Appbar";
 import React, { useRef } from "react";
 import { useState } from "react";
 import getDesignToknes from "styles/Theme";
 
 function App() {
+
   const [mode, setMode] = useState(
     localStorage.getItem("currentMode") === null
       ? "light"
@@ -28,7 +30,11 @@ function App() {
   return (
     <ThemeProvider theme={Theme}>
       <CssBaseline />
+
+      <Appbar />
+
       <div className="App">
+
         <Button
           variant="text"
           onClick={() => {
@@ -42,6 +48,7 @@ function App() {
         >
           Change Theme
         </Button>
+
         <Button
           ref={anchorElement}
           sx={{ ml: "100px" }}
@@ -52,6 +59,7 @@ function App() {
         >
           Menu
         </Button>
+
         <Menu
           anchorEl={anchorElement.current}
           open={openMenu}
@@ -63,7 +71,9 @@ function App() {
           <MenuItem onClick={closeMenu}>My account</MenuItem>
           <MenuItem onClick={closeMenu}>Logout</MenuItem>
         </Menu>
+
       </div>
+      
     </ThemeProvider>
   );
 }
