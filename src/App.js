@@ -2,7 +2,7 @@ import {
   Button,
   createTheme,
   CssBaseline,
-  Divider,
+  Grid,
   Menu,
   MenuItem,
   ThemeProvider,
@@ -12,7 +12,6 @@ import React, { useRef } from "react";
 import { useState } from "react";
 import getDesignToknes from "styles/Theme";
 import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
 import { styled } from "@mui/material/styles";
 
 const Item = styled(Paper)(({ theme }) => ({
@@ -22,7 +21,7 @@ const Item = styled(Paper)(({ theme }) => ({
   textAlign: "center",
   color: (theme.vars ?? theme).palette.text.secondary,
   ...theme.applyStyles("dark", {
-    backgroundColor: "#1A2027",
+    backgroundColor: "#62a2eb",
   }),
 }));
 
@@ -74,21 +73,20 @@ function App() {
           <MenuItem onClick={closeMenu}>Logout</MenuItem>
         </Menu>
 
-        <Stack direction="row" spacing={2}>
-          <Item>Item 1</Item>
-          <Item>Item 2</Item>
-          <Item>Item 3</Item>
-        </Stack>
-
-        <Stack
-          direction="row"
-          className="border"
-          divider={<Divider orientation="vertical" flexItem />}
-        >
-          <Button sx={{ textTransform: "none" }}>Stack</Button>
-          <Button sx={{ textTransform: "none" }}>Stack</Button>
-          <Button sx={{ textTransform: "none" }}>Stack</Button>
-        </Stack>
+        <Grid container spacing={2}>
+          <Grid size={{xs: 12, md: 6}}>
+            <Item>size=8</Item>
+          </Grid>
+          <Grid size={{xs: 12, md: 6}}>
+            <Item sx={{bgcolor: {md: "#1A2027"}}}>size=4</Item>
+          </Grid>
+          <Grid size={{xs: 12, md: 6}}>
+            <Item>size=4</Item>
+          </Grid>
+          <Grid size={{xs: 12, md: 6}}>
+            <Item>size=8</Item>
+          </Grid>
+        </Grid>
       </div>
     </ThemeProvider>
   );
