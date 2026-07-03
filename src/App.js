@@ -2,6 +2,7 @@ import {
   Button,
   createTheme,
   CssBaseline,
+  Divider,
   Menu,
   MenuItem,
   ThemeProvider,
@@ -10,9 +11,22 @@ import Appbar from "component/Appbar";
 import React, { useRef } from "react";
 import { useState } from "react";
 import getDesignToknes from "styles/Theme";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import { styled } from "@mui/material/styles";
+
+const Item = styled(Paper)(({ theme }) => ({
+  backgroundColor: "#fff",
+  ...theme.typography.body2,
+  padding: theme.spacing(1),
+  textAlign: "center",
+  color: (theme.vars ?? theme).palette.text.secondary,
+  ...theme.applyStyles("dark", {
+    backgroundColor: "#1A2027",
+  }),
+}));
 
 function App() {
-
   const [mode, setMode] = useState(
     localStorage.getItem("currentMode") === null
       ? "light"
@@ -24,7 +38,7 @@ function App() {
   const [openMenu, setOpenMenu] = useState(false);
   const closeMenu = () => {
     setOpenMenu(false);
-  }
+  };
   const anchorElement = useRef(null);
 
   return (
@@ -34,7 +48,6 @@ function App() {
       <Appbar />
 
       <div className="App">
-
         <Button
           variant="text"
           onClick={() => {
@@ -49,17 +62,6 @@ function App() {
           Change Theme
         </Button>
 
-        <Button
-          ref={anchorElement}
-          sx={{ ml: "100px" }}
-          variant="contained"
-          onClick={() => {
-            setOpenMenu(!openMenu);
-          }}
-        >
-          Menu
-        </Button>
-
         <Menu
           anchorEl={anchorElement.current}
           open={openMenu}
@@ -72,8 +74,22 @@ function App() {
           <MenuItem onClick={closeMenu}>Logout</MenuItem>
         </Menu>
 
+        <Stack direction="row" spacing={2}>
+          <Item>Item 1</Item>
+          <Item>Item 2</Item>
+          <Item>Item 3</Item>
+        </Stack>
+
+        <Stack
+          direction="row"
+          className="border"
+          divider={<Divider orientation="vertical" flexItem />}
+        >
+          <Button sx={{ textTransform: "none" }}>Stack</Button>
+          <Button sx={{ textTransform: "none" }}>Stack</Button>
+          <Button sx={{ textTransform: "none" }}>Stack</Button>
+        </Stack>
       </div>
-      
     </ThemeProvider>
   );
 }
