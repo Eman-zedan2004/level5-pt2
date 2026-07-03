@@ -1,4 +1,5 @@
 import {
+  Box,
   createTheme,
   CssBaseline,
   Stack,
@@ -28,15 +29,17 @@ function App() {
       <Appbar />
 
       <div className="App">
-        <Stack sx={{ flexDirection: "row" }}>
-          <MyList Theme={Theme} setMode={setMode} />
-          <Typography variant="h6" sx={{ flexGrow: "10", height: "1000px" }} className="border">
-            box2
-          </Typography>
-          <Typography variant="h6" sx={{ flexGrow: "2" }} className="border">
-            box3
-          </Typography>
-        </Stack>
+        <Box className={Theme.palette.mode}>
+          <Stack sx={{ flexDirection: "row" }}>
+            <MyList Theme={Theme} setMode={setMode} />
+            <Typography variant="h6" className="mode" sx={{ flexGrow: "4", height: "1000px" }}>
+              box2
+            </Typography>
+            <Typography variant="h6" sx={{ flexGrow: "2" }}>
+              box3
+            </Typography>
+          </Stack>
+        </Box>
       </div>
     </ThemeProvider>
   );

@@ -10,11 +10,17 @@ const getDesignToknes = (mode) => ({
           color: {
             main: "#647488",
           },
+          listColor: {
+            main: "rgb(247,247,247)",
+          },
         }
       : {
           // palette values for dark mode
           color: {
             main: teal[500],
+          },
+          listColor: {
+            main: null,
           },
         }),
   },
