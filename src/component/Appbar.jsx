@@ -12,7 +12,7 @@ import AccountCircle from "@mui/icons-material/AccountCircle";
 import MailIcon from "@mui/icons-material/Mail";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import MoreIcon from "@mui/icons-material/MoreVert";
-import { Menu, MenuItem } from "@mui/material";
+import { Avatar, Menu, MenuItem } from "@mui/material";
 import { useRef, useState } from "react";
 
 const Search = styled("div")(({ theme }) => ({
@@ -164,7 +164,7 @@ export default function Appbar() {
               color="inherit"
             >
               <Badge badgeContent={4} color="error">
-                <MailIcon />
+                <MailIcon sx={{ width: "30px", height: "30px" }} />
               </Badge>
             </IconButton>
             <IconButton
@@ -173,7 +173,7 @@ export default function Appbar() {
               color="inherit"
             >
               <Badge badgeContent={17} color="error">
-                <NotificationsIcon />
+                <NotificationsIcon sx={{ width: "30px", height: "30px" }} />
               </Badge>
             </IconButton>
             <IconButton
@@ -187,9 +187,10 @@ export default function Appbar() {
               }}
               color="inherit"
             >
-              <AccountCircle />
+              <Avatar src="./image/city-sam-mountain.png" />
             </IconButton>
           </Box>
+
           <Box sx={{ display: { xs: "flex", md: "none" } }}>
             <IconButton
               ref={anchorElementMobile}
