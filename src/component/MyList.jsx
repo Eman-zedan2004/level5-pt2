@@ -90,7 +90,7 @@ export default function MyList({ Theme, setMode }) {
         display: { xs: "none", md: "block" },
       }}
     >
-      <List sx={{ position: "fixed" }}>
+      <List sx={{ position: "fixed"}}>
         {myList.map((item) => {
           return (
             <ListItem disablePadding key={item.title}>

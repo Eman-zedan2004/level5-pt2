@@ -11,6 +11,7 @@ import React from "react";
 import { useState } from "react";
 import getDesignToknes from "styles/Theme";
 import MyList from "component/MyList";
+import Posts from "component/Posts";
 
 function App() {
   const [mode, setMode] = useState(
@@ -32,9 +33,7 @@ function App() {
         <Box className={Theme.palette.mode}>
           <Stack sx={{ flexDirection: "row" }}>
             <MyList Theme={Theme} setMode={setMode} />
-            <Typography variant="h6" className="mode" sx={{ flexGrow: "4", height: "1000px" }}>
-              box2
-            </Typography>
+            <Posts />
             <Typography variant="h6" sx={{ flexGrow: "2" }}>
               box3
             </Typography>

@@ -7,10 +7,3 @@
   border: 5px solid red;
 }
 
-.mode {
-  color: rgb(83, 156, 205);
-}
-
-.dark .mode {
-  color: rgb(25, 12, 162);
-}
