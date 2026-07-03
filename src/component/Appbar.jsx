@@ -66,7 +66,7 @@ export default function Appbar() {
       anchorEl={anchorElementMobile.current}
       transformOrigin={{
         vertical: "top",
-        horizontal: "right",
+        horizontal: "left",
       }}
       open={openMenuMobile}
       onClose={closeMenuMobile}
@@ -103,6 +103,26 @@ export default function Appbar() {
         </IconButton>
         <p>Profile</p>
       </MenuItem>
+    </Menu>
+  );
+
+  const [openMenu, setOpenMenu] = useState(false);
+  const closeMenu = () => {
+    setOpenMenu(false);
+  };
+  const anchorElement = useRef(null);
+  const renderMenu = (
+    <Menu
+      anchorEl={anchorElement.current}
+      transformOrigin={{
+        vertical: "top",
+        horizontal: "left",
+      }}
+      open={openMenu}
+      onClose={closeMenu}
+    >
+      <MenuItem onClick={closeMenu}>Profile</MenuItem>
+      <MenuItem onClick={closeMenu}>My account</MenuItem>
     </Menu>
   );
 
@@ -157,11 +177,14 @@ export default function Appbar() {
               </Badge>
             </IconButton>
             <IconButton
+              ref={anchorElement}
               size="large"
               edge="end"
               aria-label="account of current user"
               aria-haspopup="true"
-              // onClick={handleProfileMenuOpen}
+              onClick={() => {
+                setOpenMenu(!openMenu);
+              }}
               color="inherit"
             >
               <AccountCircle />
@@ -184,6 +207,7 @@ export default function Appbar() {
         </Toolbar>
       </AppBar>
       {renderMobileMenu}
+      {renderMenu}
     </Box>
   );
 }
