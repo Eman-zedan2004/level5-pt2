@@ -127,88 +127,86 @@ export default function Appbar() {
   );
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
-        <Toolbar>
+    <AppBar position="sticky">
+      <Toolbar>
+        <IconButton
+          size="large"
+          edge="start"
+          color="inherit"
+          aria-label="open drawer"
+          sx={{ mr: 2 }}
+        >
+          <MenuIcon />
+        </IconButton>
+        <Typography
+          variant="h6"
+          noWrap
+          component="div"
+          sx={{ display: { xs: "none", sm: "block" } }}
+        >
+          MUI
+        </Typography>
+        <Search>
+          <SearchIconWrapper>
+            <SearchIcon />
+          </SearchIconWrapper>
+          <StyledInputBase
+            placeholder="Search…"
+            inputProps={{ "aria-label": "search" }}
+          />
+        </Search>
+        <Box sx={{ flexGrow: 1 }} />
+        <Box sx={{ display: { xs: "none", md: "flex" } }}>
           <IconButton
             size="large"
-            edge="start"
+            aria-label="show 4 new mails"
             color="inherit"
-            aria-label="open drawer"
-            sx={{ mr: 2 }}
           >
-            <MenuIcon />
+            <Badge badgeContent={4} color="error">
+              <MailIcon sx={{ width: "30px", height: "30px" }} />
+            </Badge>
           </IconButton>
-          <Typography
-            variant="h6"
-            noWrap
-            component="div"
-            sx={{ display: { xs: "none", sm: "block" } }}
+          <IconButton
+            size="large"
+            aria-label="show 17 new notifications"
+            color="inherit"
           >
-            MUI
-          </Typography>
-          <Search>
-            <SearchIconWrapper>
-              <SearchIcon />
-            </SearchIconWrapper>
-            <StyledInputBase
-              placeholder="Search…"
-              inputProps={{ "aria-label": "search" }}
-            />
-          </Search>
-          <Box sx={{ flexGrow: 1 }} />
-          <Box sx={{ display: { xs: "none", md: "flex" } }}>
-            <IconButton
-              size="large"
-              aria-label="show 4 new mails"
-              color="inherit"
-            >
-              <Badge badgeContent={4} color="error">
-                <MailIcon sx={{ width: "30px", height: "30px" }} />
-              </Badge>
-            </IconButton>
-            <IconButton
-              size="large"
-              aria-label="show 17 new notifications"
-              color="inherit"
-            >
-              <Badge badgeContent={17} color="error">
-                <NotificationsIcon sx={{ width: "30px", height: "30px" }} />
-              </Badge>
-            </IconButton>
-            <IconButton
-              ref={anchorElement}
-              size="large"
-              edge="end"
-              aria-label="account of current user"
-              aria-haspopup="true"
-              onClick={() => {
-                setOpenMenu(!openMenu);
-              }}
-              color="inherit"
-            >
-              <Avatar src="./image/city-sam-mountain.png" />
-            </IconButton>
-          </Box>
+            <Badge badgeContent={17} color="error">
+              <NotificationsIcon sx={{ width: "30px", height: "30px" }} />
+            </Badge>
+          </IconButton>
+          <IconButton
+            ref={anchorElement}
+            size="large"
+            edge="end"
+            aria-label="account of current user"
+            aria-haspopup="true"
+            onClick={() => {
+              setOpenMenu(!openMenu);
+            }}
+            color="inherit"
+          >
+            <Avatar src="./image/city-sam-mountain.png" />
+          </IconButton>
+        </Box>
 
-          <Box sx={{ display: { xs: "flex", md: "none" } }}>
-            <IconButton
-              ref={anchorElementMobile}
-              size="large"
-              aria-label="show more"
-              aria-haspopup="true"
-              onClick={() => {
-                setOpenMenuMobile(!openMenuMobile);
-              }}
-              color="inherit"
-            >
-              <MoreIcon />
-            </IconButton>
-          </Box>
-        </Toolbar>
-      </AppBar>
+        <Box sx={{ display: { xs: "flex", md: "none" } }}>
+          <IconButton
+            ref={anchorElementMobile}
+            size="large"
+            aria-label="show more"
+            aria-haspopup="true"
+            onClick={() => {
+              setOpenMenuMobile(!openMenuMobile);
+            }}
+            color="inherit"
+          >
+            <MoreIcon />
+          </IconButton>
+        </Box>
+      </Toolbar>
       {renderMobileMenu}
       {renderMenu}
-    </Box>
+    </AppBar>
   );
 }

@@ -30,7 +30,7 @@ function App() {
       <div className="App">
         <Stack sx={{ flexDirection: "row" }}>
           <MyList Theme={Theme} setMode={setMode} />
-          <Typography variant="h6" sx={{ flexGrow: "10" }} className="border">
+          <Typography variant="h6" sx={{ flexGrow: "10", height: "1000px" }} className="border">
             box2
           </Typography>
           <Typography variant="h6" sx={{ flexGrow: "2" }} className="border">

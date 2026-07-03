@@ -24,8 +24,8 @@ export default function MyList({ Theme, setMode }) {
     { title: "Setting", icon: <TuneIcon /> },
   ];
   return (
-    <Box sx={{ flexGrow: "1" }} className="border">
-      <List>
+    <Box sx={{ flexGrow: "1.4", display: {xs: "none", lg: "block"}}} className="border">
+      <List sx={{position: "fixed"}}>
         <Button
           variant="text"
           onClick={() => {
