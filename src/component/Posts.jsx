@@ -9,7 +9,8 @@ import Typography from "@mui/material/Typography";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { Box } from "@mui/material";
+import { Box, Menu, MenuItem } from "@mui/material";
+import React from "react";
 
 export default function Posts() {
   const myCards = [
@@ -36,49 +37,84 @@ export default function Posts() {
     },
   ];
 
+  // const [cardMenu, setCardMenu] = useState(false);
+  // const closeMenu = () => {
+  //   setCardMenu(false);
+  // };
+  const [anchorElement, setAnchorElement] = React.useState(null);
+  const open = Boolean(anchorElement);
+  const handleClick = (event) => {
+    setAnchorElement(event.currentTarget);
+    // setCardMenu(true);
+  };
+  const handleClose = () => {
+    setAnchorElement(null);
+  };
+
+  const renderMenu = (
+    <Menu
+      anchorEl={anchorElement}
+      transformOrigin={{
+        vertical: "top",
+        horizontal: "left",
+      }}
+      open={open}
+      onClose={handleClose}
+    >
+      <MenuItem onClick={handleClose}>Profile</MenuItem>
+      <MenuItem onClick={handleClose}>My account</MenuItem>
+    </Menu>
+  );
+
   return (
-    <Box sx={{flexGrow: "3"}}>
+    <Box sx={{ flexGrow: "3" }}>
       {myCards.map((item) => {
-        return(
-                <Card sx={{ maxWidth: 400, mx: "auto", my: 5 }}>
-        <CardHeader
-          avatar={
-            <Avatar sx={{ bgcolor: item.color }} aria-label="recipe">
-              {item.letter}
-            </Avatar>
-          }
-          action={
-            <IconButton aria-label="settings">
-              <MoreVertIcon />
-            </IconButton>
-          }
-          title={item.userName}
-          subheader="September 14, 2016"
-        />
-        <CardMedia
-          component="img"
-          height="194"
-          image={item.imgLink}
-          alt="Paella dish"
-        />
-        <CardContent>
-          <Typography variant="body2" sx={{ color: "text.secondary" }}>
-            This impressive paella is a perfect party dish and a fun meal to
-            cook together with your guests. Add 1 cup of frozen peas along with
-            the mussels, if you like.
-          </Typography>
-        </CardContent>
-        <CardActions disableSpacing>
-          <IconButton aria-label="add to favorites">
-            <FavoriteIcon />
-          </IconButton>
-          <IconButton aria-label="share">
-            <ShareIcon />
-          </IconButton>
-        </CardActions>
-      </Card>
-        )
+        return (
+          <Card sx={{ maxWidth: 400, mx: "auto", my: 5 }}>
+            <CardHeader
+              avatar={
+                <Avatar sx={{ bgcolor: item.color }} aria-label="recipe">
+                  {item.letter}
+                </Avatar>
+              }
+              action={
+                <IconButton
+                  aria-label="settings"
+                  onClick={(eo) => {
+                    handleClick(eo);
+                  }}
+                >
+                  <MoreVertIcon />
+                </IconButton>
+              }
+              title={item.userName}
+              subheader="September 14, 2016"
+            />
+            <CardMedia
+              component="img"
+              height="194"
+              image={item.imgLink}
+              alt="Paella dish"
+            />
+            <CardContent>
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                This impressive paella is a perfect party dish and a fun meal to
+                cook together with your guests. Add 1 cup of frozen peas along
+                with the mussels, if you like.
+              </Typography>
+            </CardContent>
+            <CardActions disableSpacing>
+              <IconButton aria-label="add to favorites">
+                <FavoriteIcon />
+              </IconButton>
+              <IconButton aria-label="share">
+                <ShareIcon />
+              </IconButton>
+            </CardActions>
+          </Card>
+        );
       })}
+      {renderMenu}
     </Box>
   );
 }
