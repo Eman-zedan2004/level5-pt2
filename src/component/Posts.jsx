@@ -1,3 +1,4 @@
+// @ts-nocheck
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
 import CardMedia from "@mui/material/CardMedia";
@@ -6,11 +7,13 @@ import CardActions from "@mui/material/CardActions";
 import Avatar from "@mui/material/Avatar";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-import FavoriteIcon from "@mui/icons-material/Favorite";
 import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { Box, Menu, MenuItem } from "@mui/material";
+import { Box, Checkbox, Menu, MenuItem } from "@mui/material";
 import React from "react";
+import { Favorite, FavoriteBorder } from "@mui/icons-material";
+import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
+import BookmarkIcon from "@mui/icons-material/Bookmark";
 
 export default function Posts() {
   const myCards = [
@@ -104,12 +107,18 @@ export default function Posts() {
               </Typography>
             </CardContent>
             <CardActions disableSpacing>
-              <IconButton aria-label="add to favorites">
-                <FavoriteIcon />
-              </IconButton>
+              <Checkbox
+                icon={<FavoriteBorder />}
+                checkedIcon={<Favorite sx={{ color: "red" }} />}
+              />
               <IconButton aria-label="share">
                 <ShareIcon />
               </IconButton>
+              <Box sx={{flexGrow: "1"}} />
+              <Checkbox
+                icon={<BookmarkBorderIcon />}
+                checkedIcon={<BookmarkIcon />}
+              />
             </CardActions>
           </Card>
         );
