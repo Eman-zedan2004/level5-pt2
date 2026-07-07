@@ -86,8 +86,8 @@ export default function MyList({ Theme, setMode }) {
     <Box
       sx={{
         bgcolor: Theme.palette.listColor.main,
-        flexGrow: "1",
-        display: { xs: "none", md: "block" },
+        flexGrow: "1.5",
+        display: { xs: "none", lg: "block" },
       }}
     >
       <List sx={{ position: "fixed"}}>

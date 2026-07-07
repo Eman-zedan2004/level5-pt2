@@ -3,8 +3,7 @@ import {
   createTheme,
   CssBaseline,
   Stack,
-  ThemeProvider,
-  Typography,
+  ThemeProvider
 } from "@mui/material";
 import Appbar from "component/Appbar";
 import React from "react";
@@ -12,6 +11,7 @@ import { useState } from "react";
 import getDesignToknes from "styles/Theme";
 import MyList from "component/MyList";
 import Posts from "component/Posts";
+import Sidebar from "component/Sidebar";
 
 function App() {
   const [mode, setMode] = useState(
@@ -34,9 +34,7 @@ function App() {
           <Stack sx={{ flexDirection: "row" }}>
             <MyList Theme={Theme} setMode={setMode} />
             <Posts />
-            <Typography variant="h6" sx={{ flexGrow: "2" }}>
-              box3
-            </Typography>
+            <Sidebar theme={Theme} />
           </Stack>
         </Box>
       </div>
