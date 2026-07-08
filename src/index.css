@@ -7,3 +7,13 @@
   border: 5px solid red;
 }
 
+@media (max-width: 900px) {
+  .myList {
+  position: fixed;
+  background-color: black;
+  top: 60px;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+}
+}

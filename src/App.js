@@ -3,7 +3,7 @@ import {
   createTheme,
   CssBaseline,
   Stack,
-  ThemeProvider
+  ThemeProvider,
 } from "@mui/material";
 import Appbar from "component/Appbar";
 import React from "react";
@@ -22,17 +22,18 @@ function App() {
         : "light",
   );
   const Theme = React.useMemo(() => createTheme(getDesignToknes(mode)), [mode]);
+  const [showList, setShowList] = useState("none");
 
   return (
     <ThemeProvider theme={Theme}>
       <CssBaseline />
 
-      <Appbar />
+      <Appbar {...{ showList,  setShowList }} />
 
       <div className="App">
         <Box className={Theme.palette.mode}>
           <Stack sx={{ flexDirection: "row" }}>
-            <MyList Theme={Theme} setMode={setMode} />
+            <MyList {...{ Theme, setMode, showList, setShowList }} />
             <Posts />
             <Sidebar theme={Theme} />
           </Stack>

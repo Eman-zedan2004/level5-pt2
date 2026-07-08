@@ -55,7 +55,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
   },
 }));
 
-export default function Appbar() {
+export default function Appbar({ showList, setShowList }) {
   const [openMenuMobile, setOpenMenuMobile] = useState(false);
   const closeMenuMobile = () => {
     setOpenMenuMobile(false);
@@ -130,11 +130,18 @@ export default function Appbar() {
     <AppBar position="sticky">
       <Toolbar>
         <IconButton
+          onClick={() => {
+            if (showList === "none"){
+              setShowList("block");
+            } else {
+              setShowList("none");
+            }
+          }}
           size="large"
           edge="start"
           color="inherit"
           aria-label="open drawer"
-          sx={{ mr: 2 }}
+          sx={{ mr: 2, display: {xs: "block", md: "none"} }}
         >
           <MenuIcon />
         </IconButton>

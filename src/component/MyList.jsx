@@ -72,7 +72,7 @@ const MaterialUISwitch = styled(Switch)(({ theme }) => ({
   },
 }));
 
-export default function MyList({ Theme, setMode }) {
+export default function MyList({ Theme, setMode, showList, setShowList }) {
   const myList = [
     { title: "Home", icon: <HomeIcon /> },
     { title: "Profile", icon: <AccountBoxIcon /> },
@@ -84,18 +84,20 @@ export default function MyList({ Theme, setMode }) {
 
   return (
     <Box
+      className="myList"
       sx={{
+        minWidth: "200px",
         bgcolor: Theme.palette.listColor.main,
         flexGrow: "1.5",
-        display: { xs: "none", lg: "block" },
+        display: { xs: showList, md: "block" },
       }}
     >
-      <List sx={{ position: "fixed"}}>
+      <List sx={{ position: "fixed" }}>
         {myList.map((item) => {
           return (
             <ListItem disablePadding key={item.title}>
               <ListItemButton>
-                <ListItemIcon  sx={{mr: "20px"}}>{item.icon}</ListItemIcon>
+                <ListItemIcon sx={{ mr: "20px" }}>{item.icon}</ListItemIcon>
                 <ListItemText primary={item.title} />
               </ListItemButton>
             </ListItem>
@@ -134,7 +136,10 @@ export default function MyList({ Theme, setMode }) {
                 }}
               />
             </ListItemIcon>
-            <ListItemText sx={{ml: "10px", textTransform: "capitalize"}} primary={Theme.palette.mode} />
+            <ListItemText
+              sx={{ ml: "10px", textTransform: "capitalize" }}
+              primary={Theme.palette.mode}
+            />
           </ListItemButton>
         </ListItem>
       </List>
