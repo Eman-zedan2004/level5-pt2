@@ -2,6 +2,7 @@ import {
   Box,
   createTheme,
   CssBaseline,
+  Divider,
   Stack,
   ThemeProvider,
 } from "@mui/material";
@@ -29,16 +30,19 @@ function App() {
     <ThemeProvider theme={Theme}>
       <CssBaseline />
 
-      <Appbar {...{ showList,  setShowList }} />
+      <Appbar {...{ showList, setShowList }} />
 
       <div className="App">
         <Box className={Theme.palette.mode}>
-          <Stack sx={{ flexDirection: "row" }}>
+          <Stack
+            sx={{ flexDirection: "row" }}
+            divider={<Divider orientation="vertical" flexItem />}
+          >
             <MyList {...{ Theme, setMode, showList, setShowList }} />
             <Posts />
             <Sidebar theme={Theme} />
           </Stack>
-          <AddPost/>
+          <AddPost />
         </Box>
       </div>
     </ThemeProvider>

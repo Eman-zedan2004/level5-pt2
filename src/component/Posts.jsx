@@ -9,7 +9,7 @@ import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
 import ShareIcon from "@mui/icons-material/Share";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { Box, Checkbox, Menu, MenuItem } from "@mui/material";
+import { Box, Checkbox, Menu, MenuItem, useTheme } from "@mui/material";
 import React from "react";
 import { Favorite, FavoriteBorder } from "@mui/icons-material";
 import BookmarkBorderIcon from "@mui/icons-material/BookmarkBorder";
@@ -19,21 +19,21 @@ export default function Posts() {
   const myCards = [
     {
       letter: "H",
-      color: "purple",
+      color: "#800080",
       userName: "Haya ali",
       imgLink:
         "https://images.pexels.com/photos/34311933/pexels-photo-34311933.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
     {
       letter: "N",
-      color: "teal",
+      color: "#008080",
       userName: "Noor moh",
       imgLink:
         "https://images.pexels.com/photos/18488300/pexels-photo-18488300.jpeg?auto=compress&cs=tinysrgb&w=800",
     },
     {
       letter: "M",
-      color: "pink",
+      color: "#008000",
       userName: "Malak sh",
       imgLink:
         "https://images.pexels.com/photos/34163375/pexels-photo-34163375.jpeg?auto=compress&cs=tinysrgb&w=800",
@@ -68,15 +68,16 @@ export default function Posts() {
       <MenuItem onClick={handleClose}>My account</MenuItem>
     </Menu>
   );
+  const theme = useTheme();
 
   return (
-    <Box sx={{ flexGrow: "3" }}>
+    <Box sx={{ flexGrow: "3" }} component="main">
       {myCards.map((item) => {
         return (
-          <Card sx={{ maxWidth: 400, mx: "auto", my: 5 }}>
+          <Card key={item.userName} sx={{ maxWidth: 400, mx: "auto", my: 5 }}>
             <CardHeader
               avatar={
-                <Avatar sx={{ bgcolor: item.color }} aria-label="recipe">
+                <Avatar sx={{ bgcolor: item.color, color: theme.palette.getContrastText(item.color) }} aria-label="recipe">
                   {item.letter}
                 </Avatar>
               }

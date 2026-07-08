@@ -85,6 +85,7 @@ export default function MyList({ Theme, setMode, showList, setShowList }) {
   return (
     <Box
       className="myList"
+      component="nav"
       sx={{
         minWidth: "200px",
         bgcolor: Theme.palette.listColor.main,
