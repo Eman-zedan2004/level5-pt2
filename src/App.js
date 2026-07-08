@@ -12,6 +12,7 @@ import getDesignToknes from "styles/Theme";
 import MyList from "component/MyList";
 import Posts from "component/Posts";
 import Sidebar from "component/Sidebar";
+import AddPost from "component/AddPost";
 
 function App() {
   const [mode, setMode] = useState(
@@ -37,6 +38,7 @@ function App() {
             <Posts />
             <Sidebar theme={Theme} />
           </Stack>
+          <AddPost/>
         </Box>
       </div>
     </ThemeProvider>
